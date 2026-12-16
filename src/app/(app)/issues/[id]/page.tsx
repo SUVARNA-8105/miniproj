@@ -22,7 +22,7 @@ import { StaffIssueActions } from "@/components/issues/staff-actions";
 import { StatusStepper } from "@/components/issues/status-stepper";
 import { Badge, priorityTone, statusTone } from "@/components/ui/badge";
 import { STATUS_META, categoryLabel, priorityLabel, statusLabel } from "@/lib/domain";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, formatFloor } from "@/lib/format";
 import {
   getDepartments,
   getIssueForUser,
@@ -68,7 +68,7 @@ export default async function IssueDetailPage({
   const [departments, staff] =
     user.role === "ADMIN" ? await Promise.all([getDepartments(), getMaintenanceStaff()]) : [[], []];
 
-  const place = [issue.building, issue.area, issue.floor ? `${issue.floor} floor` : null, issue.room ? `Room ${issue.room}` : null]
+  const place = [issue.building, issue.area, issue.floor ? formatFloor(issue.floor) : null, issue.room ? `Room ${issue.room}` : null]
     .filter(Boolean)
     .join(" · ");
   const assignment = issue.assignments[0];
@@ -96,7 +96,7 @@ export default async function IssueDetailPage({
       <PageHeading
         eyebrow={issue.complaintId}
         title={issue.title}
-        description={`Reported ${formatDate(issue.createdAt)} by ${issue.reportedBy.name} · ${place}`}
+        description={`Reported ${formatDate(issue.createdAt)} by ${issue.reportedBy.name} (@${issue.reportedBy.username}) · ${place}`}
         aside={
           <div className="flex flex-wrap gap-2">
             <Badge tone={statusTone(issue.status)}>{statusLabel(issue.status)}</Badge>
@@ -159,7 +159,7 @@ export default async function IssueDetailPage({
                 <MetaRow
                   icon={MapPin}
                   label="Floor / room"
-                  value={[issue.floor ? `${issue.floor} floor` : null, issue.room ? `Room ${issue.room}` : null]
+                  value={[issue.floor ? formatFloor(issue.floor) : null, issue.room ? `Room ${issue.room}` : null]
                     .filter(Boolean)
                     .join(" · ")}
                 />
@@ -332,7 +332,10 @@ export default async function IssueDetailPage({
               <MetaRow icon={CalendarClock} label="Reported" value={formatDateTime(issue.createdAt)} />
               <MetaRow icon={UserRound} label="Reported by" value={issue.reportedBy.name} />
               {user.role === "ADMIN" ? (
-                <MetaRow icon={UserRound} label="Student email" value={issue.reportedBy.email} />
+                <>
+                  <MetaRow icon={UserRound} label="Student username" value={`@${issue.reportedBy.username}`} />
+                  <MetaRow icon={UserRound} label="Student email" value={issue.reportedBy.email} />
+                </>
               ) : null}
               <MetaRow icon={Building2} label="Category" value={categoryLabel(issue.category)} />
               <MetaRow icon={ScanSearch} label="Priority" value={priorityLabel(issue.priority)} />

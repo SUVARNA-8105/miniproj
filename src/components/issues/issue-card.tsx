@@ -4,7 +4,7 @@ import { Building2, CalendarDays, MapPin, UserRound, Wrench } from "lucide-react
 
 import { Badge, priorityTone, statusTone } from "@/components/ui/badge";
 import { categoryLabel, statusLabel } from "@/lib/domain";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatFloor } from "@/lib/format";
 import type { IssueSummary } from "@/lib/issues";
 
 export function IssueCard({
@@ -17,7 +17,7 @@ export function IssueCard({
   showAssignee?: boolean;
 }) {
   const image = issue.images[0];
-  const place = [issue.building, issue.area, issue.floor ? `${issue.floor} floor` : null, issue.room ? `Room ${issue.room}` : null]
+  const place = [issue.building, issue.area, formatFloor(issue.floor), issue.room ? `Room ${issue.room}` : null]
     .filter(Boolean)
     .join(" · ");
   const assignment = issue.assignments[0];
@@ -56,7 +56,10 @@ export function IssueCard({
         <span className="mt-1.5 block truncate text-[15px] font-semibold tracking-[-0.01em] text-forest group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
           {issue.title}
         </span>
-        <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-soft">
+        <span className="mt-0.5 line-clamp-2 block text-[12px] leading-relaxed text-ink-soft">
+          {issue.description}
+        </span>
+        <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-soft">
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-moss" aria-hidden />
             {place}
@@ -69,6 +72,7 @@ export function IssueCard({
             <span className="inline-flex items-center gap-1">
               <UserRound className="h-3.5 w-3.5 shrink-0 text-moss" aria-hidden />
               {issue.reportedBy.name}
+              <span className="font-mono text-[10px] text-moss">@{issue.reportedBy.username}</span>
             </span>
           ) : null}
           {showAssignee && issue.assignedTo ? (

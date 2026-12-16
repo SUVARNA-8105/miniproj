@@ -57,6 +57,8 @@ export default async function AdminPage({
   ]);
 
   const byStatus = stats.byStatus;
+  const pendingCount = (byStatus.REPORTED ?? 0) + (byStatus.UNDER_REVIEW ?? 0);
+  const inProgressCount = (byStatus.IN_PROGRESS ?? 0) + (byStatus.ON_HOLD ?? 0);
   const categoryRows = Object.entries(stats.byCategory)
     .map(([category, value]) => ({ category, value: value ?? 0 }))
     .sort((a, b) => b.value - a.value);
@@ -116,17 +118,12 @@ export default async function AdminPage({
               }}
               views={[
                 { value: "all", label: "All", count: stats.total },
-                { value: "new", label: "New", count: byStatus.REPORTED ?? 0 },
-                { value: "review", label: "In review", count: byStatus.UNDER_REVIEW ?? 0 },
-                { value: "high", label: "High priority", count: stats.highPriority },
-                { value: "approved", label: "To assign", count: byStatus.APPROVED ?? 0 },
+                { value: "pending", label: "Pending approval", count: pendingCount },
+                { value: "approved", label: "Approved", count: byStatus.APPROVED ?? 0 },
                 { value: "assigned", label: "Assigned", count: byStatus.ASSIGNED ?? 0 },
-                {
-                  value: "active",
-                  label: "Active work",
-                  count: (byStatus.ASSIGNED ?? 0) + (byStatus.IN_PROGRESS ?? 0) + (byStatus.ON_HOLD ?? 0),
-                },
+                { value: "in_progress", label: "In progress", count: inProgressCount },
                 { value: "resolved", label: "Resolved", count: byStatus.RESOLVED ?? 0 },
+                { value: "rejected", label: "Rejected", count: byStatus.REJECTED ?? 0 },
               ]}
             />
 

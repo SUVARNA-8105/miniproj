@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import { Brand } from "@/components/brand";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { demoLoginAction, logoutAction } from "@/app/actions/auth";
 import type { Role } from "@/lib/domain";
@@ -72,10 +73,12 @@ const navByRole: Record<Role, { href: string; label: string; icon: typeof Compas
 export function AppShell({
   user,
   unreadCount = 0,
+  demoEnabled = true,
   children,
 }: {
-  user: { name: string; email: string; role: Role; departmentName?: string | null };
+  user: { name: string; username: string; email: string; role: Role; departmentName?: string | null };
   unreadCount?: number;
+  demoEnabled?: boolean;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -160,12 +163,12 @@ export function AppShell({
             {mini ? null : "My profile"}
           </Link>
 
-          {!mini ? (
+          {demoEnabled && !mini ? (
             <p className="px-3 pb-2 pt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-rail-muted">
               Switch demo role
             </p>
           ) : null}
-          {demoRoles.map((role) => {
+          {(demoEnabled ? demoRoles : []).map((role) => {
             const Icon = role.icon;
             const active = role.role === user.role;
             return (
@@ -195,7 +198,7 @@ export function AppShell({
             {mini ? null : (
               <span className="min-w-0">
                 <span className="block truncate text-[13px] font-medium text-rail">{user.name}</span>
-                <span className="block truncate font-mono text-[10px] text-rail-muted">{user.email}</span>
+                <span className="block truncate font-mono text-[10px] text-rail-muted">@{user.username}</span>
               </span>
             )}
           </div>
@@ -219,6 +222,7 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-ivory">
+      <AutoRefresh />
       <aside
         className={`fixed inset-y-0 left-0 z-40 hidden transition-[width] duration-150 ease-out lg:block ${
           collapsed ? "w-20" : "w-64"
@@ -265,7 +269,10 @@ export function AppShell({
             <p className="truncate text-sm font-semibold text-forest">{pageTitle(pathname)}</p>
           </div>
           <ThemeToggle />
-          <span className="hidden items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 sm:inline-flex">
+          <span
+            className="hidden items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 sm:inline-flex"
+            title="Updates automatically every 20 seconds"
+          >
             <span className="live-dot h-1.5 w-1.5 rounded-full bg-pulse" aria-hidden />
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
               Live database
