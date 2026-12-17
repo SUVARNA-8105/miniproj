@@ -12,7 +12,7 @@ export function StatusStepper({ status }: { status: IssueStatus }) {
   const active = currentStep(status);
   if (status === "REJECTED") {
     return (
-      <p className="border-l-2 border-alert bg-alert/10 px-4 py-3 text-[13px] leading-relaxed text-[#963a33]">
+      <p className="border-l-2 border-alert bg-alert/10 px-4 py-3 text-[13px] leading-relaxed text-alert">
         This report was closed during review. The rejection reason is shown in the timeline below.
       </p>
     );
@@ -38,7 +38,7 @@ export function StatusStepper({ status }: { status: IssueStatus }) {
                   done
                     ? "border-forest bg-forest text-paper"
                     : current
-                      ? "border-pulse bg-pulse/20 text-[#7a4a19] ring-2 ring-pulse/30"
+                      ? "border-pulse bg-pulse/20 text-ink-soft ring-2 ring-pulse/30"
                       : "border-line bg-paper text-moss"
                 }`}
               >
@@ -69,7 +69,7 @@ export function StatusStepper({ status }: { status: IssueStatus }) {
                     done
                       ? "border-forest bg-forest text-paper"
                       : current
-                        ? "border-pulse bg-pulse/20 text-[#7a4a19]"
+                        ? "border-pulse bg-pulse/20 text-ink-soft"
                         : "border-line bg-paper text-moss"
                   }`}
                 >

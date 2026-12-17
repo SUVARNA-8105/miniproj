@@ -9,9 +9,9 @@ import { registerAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 
 const inputClass =
-  "h-11 w-full rounded-[4px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30";
+  "h-11 w-full rounded-[14px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30";
 const labelClass =
-  "mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss";
+  "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-moss";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,7 +24,7 @@ function SubmitButton() {
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1 text-[11px] font-medium text-[#963a33]">{message}</p>;
+  return <p className="mt-1 text-[11px] font-medium text-alert">{message}</p>;
 }
 
 export function RegisterForm() {
@@ -34,7 +34,7 @@ export function RegisterForm() {
   return (
     <form action={action} className="space-y-4">
       {state.error ? (
-        <p role="alert" className="rounded-[4px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-[#963a33]">
+        <p role="alert" className="rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-alert">
           {state.error}
         </p>
       ) : null}

@@ -22,7 +22,7 @@ export function LoginForm() {
   return (
     <form action={action} className="space-y-4">
       <div>
-        <label htmlFor="identifier" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss">
+        <label htmlFor="identifier" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-moss">
           Email or username
         </label>
         <div className="relative">
@@ -34,12 +34,12 @@ export function LoginForm() {
             autoComplete="username"
             required
             placeholder="student or you@campus.edu"
-            className="h-11 w-full rounded-[4px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
+            className="h-11 w-full rounded-[14px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="password" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss">
+        <label htmlFor="password" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-moss">
           Password
         </label>
         <div className="relative">
@@ -51,12 +51,12 @@ export function LoginForm() {
             autoComplete="current-password"
             required
             placeholder="Demo password: Campus@2026"
-            className="h-11 w-full rounded-[4px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
+            className="h-11 w-full rounded-[14px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
           />
         </div>
       </div>
       {state.error ? (
-        <p role="alert" className="rounded-[4px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-[#963a33]">
+        <p role="alert" className="rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-alert">
           {state.error}
         </p>
       ) : null}

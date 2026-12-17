@@ -32,7 +32,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={dark ? "Switch to day theme" : "Switch to night theme"}
       aria-pressed={dark}
       title={dark ? "Switch to day theme" : "Switch to night theme"}
-      className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-line bg-paper text-forest transition-colors duration-150 hover:bg-sage/40 ${className}`}
+      className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-paper/70 text-forest backdrop-blur-xl transition-colors duration-150 hover:bg-paper ${className}`}
     >
       {dark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
     </button>

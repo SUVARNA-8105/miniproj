@@ -132,7 +132,7 @@ export default async function IssueDetailPage({
 
           {issue.status === "REJECTED" && issue.rejectionReason ? (
             <section className="border-l-2 border-alert bg-alert/10 px-4 py-3" aria-label="Rejection reason">
-              <p className="flex items-center gap-2 text-[13px] font-semibold text-[#963a33]">
+              <p className="flex items-center gap-2 text-[13px] font-semibold text-alert">
                 <XCircle className="h-4 w-4" aria-hidden />
                 Rejection reason
               </p>
@@ -223,8 +223,8 @@ export default async function IssueDetailPage({
               ) : null}
               {issue.safetyNote ? (
                 <div className="flex items-start gap-2 border-l-2 border-alert bg-alert/10 px-3 py-2 sm:col-span-2">
-                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#963a33]" aria-hidden />
-                  <p className="text-[12px] leading-relaxed text-[#963a33]">{issue.safetyNote}</p>
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
+                  <p className="text-[12px] leading-relaxed text-alert">{issue.safetyNote}</p>
                 </div>
               ) : null}
             </div>

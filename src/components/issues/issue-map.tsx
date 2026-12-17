@@ -85,11 +85,11 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search location or issue"
             aria-label="Search map"
-            className="h-11 w-full rounded-[4px] border border-line bg-paper pl-10 pr-3 text-sm text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
+            className="h-11 w-full rounded-[14px] border border-line bg-paper pl-10 pr-3 text-sm text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
           />
         </div>
         <div
-          className="flex items-center gap-1 rounded-[4px] border border-line bg-ivory p-1"
+          className="flex items-center gap-1 rounded-[14px] border border-line bg-ivory p-1"
           role="group"
           aria-label="Filter map markers"
         >
@@ -99,7 +99,7 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
               type="button"
               onClick={() => setFilter(value)}
               aria-pressed={filter === value}
-              className={`min-h-11 cursor-pointer rounded-[3px] px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors duration-150 ${
+              className={`min-h-11 cursor-pointer rounded-[12px] px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors duration-150 ${
                 filter === value
                   ? "bg-forest text-paper"
                   : "text-ink-soft hover:bg-sage/60 hover:text-forest"
@@ -114,19 +114,19 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
         </span>
       </div>
 
-      <div className="campus-grid relative aspect-[16/10] min-h-[320px] w-full bg-[#f1f4ee] sm:min-h-[360px]">
+      <div className="campus-grid relative aspect-[16/10] min-h-[320px] w-full bg-[#efefed] sm:min-h-[360px]">
         <svg
           viewBox="0 0 100 62.5"
           preserveAspectRatio="none"
           className="absolute inset-0 h-full w-full"
           aria-hidden
         >
-          <rect x="1" y="1" width="98" height="60.5" fill="none" stroke="#73877A" strokeOpacity="0.28" strokeWidth="0.3" strokeDasharray="1 1.2" />
-          <path d="M0 50 Q28 43 52 56 T100 45" fill="none" stroke="#DCE8DE" strokeWidth="7" />
-          <path d="M26 0 Q31 30 22 62.5 M71 0 Q65 31 82 62.5" fill="none" stroke="#DCE8DE" strokeWidth="5" />
-          <path d="M0 20 Q45 14 100 24" fill="none" stroke="#DCE8DE" strokeWidth="3" />
-          <ellipse cx="11" cy="12" rx="10" ry="7" fill="#DCE8DE" opacity="0.8" />
-          <ellipse cx="93" cy="52" rx="9" ry="8" fill="#DCE8DE" opacity="0.8" />
+          <rect x="1" y="1" width="98" height="60.5" fill="none" stroke="#a3a39e" strokeOpacity="0.28" strokeWidth="0.3" strokeDasharray="1 1.2" />
+          <path d="M0 50 Q28 43 52 56 T100 45" fill="none" stroke="#e4e4e1" strokeWidth="7" />
+          <path d="M26 0 Q31 30 22 62.5 M71 0 Q65 31 82 62.5" fill="none" stroke="#e4e4e1" strokeWidth="5" />
+          <path d="M0 20 Q45 14 100 24" fill="none" stroke="#e4e4e1" strokeWidth="3" />
+          <ellipse cx="11" cy="12" rx="10" ry="7" fill="#e4e4e1" opacity="0.8" />
+          <ellipse cx="93" cy="52" rx="9" ry="8" fill="#e4e4e1" opacity="0.8" />
           {spots.map((spot, index) => (
             <g key={spot.key}>
               <rect
@@ -135,8 +135,8 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
                 width={spot.w}
                 height={spot.h}
                 rx="0.6"
-                fill={index % 3 === 1 ? "#E8EFE8" : "#FFFFFF"}
-                stroke="#73877A"
+                fill={index % 3 === 1 ? "#fcfcfb" : "#FFFFFF"}
+                stroke="#a3a39e"
                 strokeOpacity="0.65"
                 strokeWidth="0.45"
               />
@@ -145,14 +145,14 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
                 y1={spot.y * 0.625 - spot.h / 2 + 1}
                 x2={spot.x + spot.w / 2 - 1}
                 y2={spot.y * 0.625 - spot.h / 2 + 1}
-                stroke="#173D32"
+                stroke="#121212"
                 strokeOpacity="0.18"
                 strokeWidth="0.35"
               />
             </g>
           ))}
-          <circle cx="50" cy="34" r="2.4" fill="#E9A15B" opacity="0.18" />
-          <circle cx="50" cy="34" r="0.7" fill="#E9A15B" />
+          <circle cx="50" cy="34" r="2.4" fill="#121212" opacity="0.18" />
+          <circle cx="50" cy="34" r="0.7" fill="#121212" />
         </svg>
 
         {spots.map((spot) => (
@@ -186,14 +186,14 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
           </button>
         ))}
 
-        <div className="pointer-events-none absolute right-3 top-3 flex flex-col items-center gap-1 rounded-[3px] border border-line bg-paper/95 px-2 py-1.5">
+        <div className="pointer-events-none absolute right-3 top-3 flex flex-col items-center gap-1 rounded-[12px] border border-line bg-paper/95 px-2 py-1.5">
           <span className="font-mono text-[10px] font-semibold text-forest">N</span>
           <svg viewBox="0 0 8 14" className="h-3.5 w-2" aria-hidden>
-            <path d="M4 0 L7 14 L4 10 L1 14 Z" fill="#173D32" />
+            <path d="M4 0 L7 14 L4 10 L1 14 Z" fill="#121212" />
           </svg>
         </div>
 
-        <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[3px] border border-line bg-paper/95 px-3 py-2">
+        <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[12px] border border-line bg-paper/95 px-3 py-2">
           {[
             { label: "High / critical", color: "bg-alert" },
             { label: "Standard", color: "bg-forest" },
@@ -226,7 +226,7 @@ export function IssueMap({ issues }: { issues: MapIssue[] }) {
               <Badge tone={statusTone(selected.status)}>{statusLabel(selected.status)}</Badge>
               <Link
                 href={`/issues/${selected.id}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-line bg-paper px-3 text-[12px] font-medium text-forest transition-colors duration-150 hover:bg-ivory"
+                className="inline-flex h-10 items-center gap-1.5 rounded-[14px] border border-line bg-paper px-3 text-[12px] font-medium text-forest transition-colors duration-150 hover:bg-ivory"
               >
                 Open report
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />

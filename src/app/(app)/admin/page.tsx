@@ -94,7 +94,7 @@ export default async function AdminPage({
             title="Reports"
             description="Search by title, description, ID or place. Use the views to focus on the next decision."
             aside={
-              <span className="rounded-[3px] border border-line bg-paper px-2 py-0.5 font-mono text-[11px] tabular-nums text-ink-soft">
+              <span className="rounded-[12px] border border-line bg-paper px-2 py-0.5 font-mono text-[11px] tabular-nums text-ink-soft">
                 {count} shown
               </span>
             }
@@ -213,7 +213,7 @@ export default async function AdminPage({
           </div>
 
           <div className="flex items-start gap-2 border-l-2 border-pulse bg-paper px-4 py-3 text-[12px] leading-relaxed text-ink-soft">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#7a4a19]" aria-hidden />
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" aria-hidden />
             High-priority counts include high and critical reports that are not yet resolved or
             rejected.
           </div>

@@ -36,10 +36,10 @@ export function IssueCard({
           width={80}
           height={80}
           unoptimized
-          className="h-16 w-16 shrink-0 rounded-[3px] border border-line object-cover sm:h-20 sm:w-20"
+          className="h-16 w-16 shrink-0 rounded-[12px] border border-line object-cover sm:h-20 sm:w-20"
         />
       ) : (
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[3px] border border-line bg-ivory text-moss sm:h-20 sm:w-20">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[12px] border border-line bg-ivory text-moss sm:h-20 sm:w-20">
           <Wrench className="h-5 w-5" aria-hidden />
         </span>
       )}
@@ -83,7 +83,7 @@ export function IssueCard({
               {issue.department.name}
             </span>
           ) : null}
-          {due ? <span className="font-medium text-[#7a4a19]">Due {due}</span> : null}
+          {due ? <span className="font-medium text-ink-soft">Due {due}</span> : null}
         </span>
       </span>
     </Link>

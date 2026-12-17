@@ -141,14 +141,14 @@ export function LostFoundBrowser() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={`Search ${tab.toLowerCase()} items`}
                 aria-label={`Search ${tab.toLowerCase()} items`}
-                className="h-11 w-full rounded-[4px] border border-line bg-paper pl-10 pr-3 text-sm text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
+                className="h-11 w-full rounded-[14px] border border-line bg-paper pl-10 pr-3 text-sm text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
               />
             </div>
             <select
               value={category}
               onChange={(event) => setCategory(event.target.value)}
               aria-label="Filter by category"
-              className="h-11 cursor-pointer rounded-[4px] border border-line bg-paper px-3 text-sm text-forest outline-none focus:border-forest focus:ring-2 focus:ring-pulse/30"
+              className="h-11 cursor-pointer rounded-[14px] border border-line bg-paper px-3 text-sm text-forest outline-none focus:border-forest focus:ring-2 focus:ring-pulse/30"
             >
               {categories.map((value) => (
                 <option key={value} value={value}>

@@ -78,7 +78,7 @@ export default async function StaffPage({
             title="My tasks"
             description="Sorted by the queue. Open a task to see the report, photos and location."
             aside={
-              <span className="rounded-[3px] border border-line bg-paper px-2 py-0.5 font-mono text-[11px] tabular-nums text-ink-soft">
+              <span className="rounded-[12px] border border-line bg-paper px-2 py-0.5 font-mono text-[11px] tabular-nums text-ink-soft">
                 {count} shown
               </span>
             }

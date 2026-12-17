@@ -11,9 +11,9 @@ const visual: Record<string, { icon: typeof Package; wash: string; iconTone: str
 };
 
 const swatches: Record<string, string> = {
-  Black: "#173D32",
-  Blue: "#73877A",
-  Silver: "#DCE8DE",
+  Black: "#121212",
+  Blue: "#a3a39e",
+  Silver: "#e4e4e1",
   Red: "#C65B52",
 };
 
@@ -27,13 +27,13 @@ export function ItemTile({ item }: { item: DemoItem }) {
   return (
     <article className="group flex gap-4 border-t border-line py-4 first:border-t-0">
       <div
-        className={`campus-grid relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[4px] border border-line ${wash}`}
+        className={`campus-grid relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-line ${wash}`}
         title="Photo pending — demo item"
       >
         <Icon className={`h-7 w-7 ${iconTone}`} strokeWidth={1.4} aria-hidden />
         <span
           className="absolute inset-x-0 bottom-0 h-1.5"
-          style={{ backgroundColor: swatches[item.color] ?? "#73877A" }}
+          style={{ backgroundColor: swatches[item.color] ?? "#a3a39e" }}
           aria-hidden
         />
       </div>

@@ -20,7 +20,7 @@ function Gallery({ issueId, title, images }: { issueId: string; title: string; i
             href={`/api/issues/${issueId}/images/${image.id}`}
             target="_blank"
             rel="noreferrer"
-            className="group relative block overflow-hidden rounded-[3px] border border-line bg-ivory"
+            className="group relative block overflow-hidden rounded-[12px] border border-line bg-ivory"
           >
             <Image
               src={`/api/issues/${issueId}/images/${image.id}`}

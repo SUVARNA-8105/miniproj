@@ -22,17 +22,18 @@ const capabilities = [
 export default function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <section className="campus-grid relative hidden flex-col justify-between overflow-hidden bg-evergreen p-10 text-rail lg:flex">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-evergreen p-10 text-rail lg:flex">
+        <span className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-rail/5 blur-3xl" aria-hidden />
         <svg viewBox="0 0 600 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-1/3 h-72 w-full opacity-30" aria-hidden>
           <path
             d="M0 150 C90 150 110 40 180 40 C250 40 260 200 330 200 C400 200 410 90 480 90 C540 90 560 140 600 140"
             fill="none"
-            stroke="#E9A15B"
+            stroke="#f6f6f4"
             strokeWidth="2"
           />
-          <circle cx="180" cy="40" r="5" fill="#E9A15B" />
-          <circle cx="330" cy="200" r="5" fill="#DCE8DE" />
-          <circle cx="480" cy="90" r="5" fill="#E9A15B" />
+          <circle cx="180" cy="40" r="5" fill="#f6f6f4" />
+          <circle cx="330" cy="200" r="5" fill="#a9a9a5" />
+          <circle cx="480" cy="90" r="5" fill="#f6f6f4" />
         </svg>
 
         <div className="relative z-10">
@@ -40,10 +41,10 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 max-w-lg">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-rail-accent">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-rail-muted">
             One campus · one platform
           </p>
-          <p className="mt-5 text-[42px] font-semibold leading-[1.05] tracking-[-0.04em]">
+          <p className="mt-5 text-[48px] font-semibold leading-[1.02] tracking-[-0.045em]">
             Smarter solutions for the campus you live in.
           </p>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-rail-muted">
@@ -51,10 +52,10 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <ol className="relative z-10 grid gap-4 border-t border-paper/15 pt-6 sm:grid-cols-3">
+        <ol className="relative z-10 grid gap-4 border-t border-rail/15 pt-6 sm:grid-cols-3">
           {capabilities.map((item) => (
             <li key={item.number}>
-              <p className="font-mono text-[10px] text-rail-accent">{item.number}</p>
+              <p className="text-[10px] font-semibold text-rail-muted">{item.number}</p>
               <p className="mt-1 text-[13px] font-medium text-rail">{item.label}</p>
               <p className="mt-0.5 text-xs text-rail-muted">{item.text}</p>
             </li>
@@ -70,7 +71,7 @@ export default function LoginPage() {
           <div className="mb-10 lg:hidden">
             <Brand tone="dark" href="/login" />
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-moss">Workspace access</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-moss">Workspace access</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-forest">Welcome back</h1>
           <p className="mt-2 text-sm text-ink-soft">
             Sign in with your username or email, or use a demo account.
@@ -90,7 +91,7 @@ export default function LoginPage() {
             </Link>
           </p>
 
-          <div className="my-7 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-moss">
+          <div className="my-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-moss">
             <span className="h-px flex-1 bg-line" />
             or continue with a demo account
             <span className="h-px flex-1 bg-line" />
@@ -104,10 +105,10 @@ export default function LoginPage() {
                   <input type="hidden" name="email" value={user.email} />
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-between rounded-[4px] border border-line bg-paper px-3.5 py-3 text-left transition-colors duration-150 hover:border-forest hover:bg-sage/30"
+                    className="flex w-full cursor-pointer items-center justify-between rounded-[18px] border border-line bg-paper/70 px-3.5 py-3 text-left shadow-[inset_0_0_0_1px_var(--cp-rim)] backdrop-blur-xl transition-colors duration-150 hover:bg-paper"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="rounded-[3px] border border-line bg-ivory p-2 text-forest">
+                      <span className="rounded-full border border-line bg-ivory p-2 text-forest">
                         <Icon className="h-4 w-4" aria-hidden />
                       </span>
                       <span>
@@ -121,7 +122,7 @@ export default function LoginPage() {
               );
             })}
           </div>
-          <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-moss">
+          <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-moss">
             Demo accounts · Password Campus@2026
           </p>
         </div>

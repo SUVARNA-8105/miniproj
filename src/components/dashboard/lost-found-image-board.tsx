@@ -94,7 +94,7 @@ export function LostFoundImageBoard() {
                     active ? "ring-1 ring-inset ring-pulse" : ""
                   }`}
                 >
-                  <div className="campus-grid relative aspect-[4/3] overflow-hidden rounded-[4px] border border-line bg-sage/30">
+                  <div className="campus-grid relative aspect-[4/3] overflow-hidden rounded-[14px] border border-line bg-sage/30">
                     {photo ? (
                       <div
                         role="img"
@@ -108,7 +108,7 @@ export function LostFoundImageBoard() {
                         <span className="font-mono text-[9px] uppercase tracking-[0.1em]">Photo pending</span>
                       </div>
                     )}
-                    <span className="absolute left-2 top-2 rounded-[3px] border border-line bg-paper/95 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-forest">
+                    <span className="absolute left-2 top-2 rounded-[12px] border border-line bg-paper/95 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-forest">
                       {item.id}
                     </span>
                   </div>
@@ -122,7 +122,7 @@ export function LostFoundImageBoard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line bg-paper/60 px-3 py-3">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] border border-line bg-paper px-3 text-[13px] font-medium text-forest transition-colors duration-150 hover:bg-sage/40">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[14px] border border-line bg-paper px-3 text-[13px] font-medium text-forest transition-colors duration-150 hover:bg-sage/40">
               <ImagePlus className="h-4 w-4" aria-hidden />
               Add photo for {selected.name}
               <input
@@ -182,10 +182,10 @@ export function LostFoundImageBoard() {
             value={lostLabel}
             onChange={(event) => setLostLabel(event.target.value)}
             placeholder="e.g. Blue notebook"
-            className="mt-2 h-11 w-full rounded-[4px] border border-line bg-paper px-3 text-[14px] text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
+            className="mt-2 h-11 w-full rounded-[14px] border border-line bg-paper px-3 text-[14px] text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
           />
 
-          <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] border border-line bg-paper px-3 text-[13px] font-medium text-forest transition-colors duration-150 hover:bg-sage/40">
+          <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[14px] border border-line bg-paper px-3 text-[13px] font-medium text-forest transition-colors duration-150 hover:bg-sage/40">
             <ImagePlus className="h-4 w-4" aria-hidden />
             Choose image
             <input
@@ -200,13 +200,13 @@ export function LostFoundImageBoard() {
             />
           </label>
 
-          <div className="campus-grid mt-4 flex min-h-[132px] items-center justify-center overflow-hidden rounded-[4px] border border-dashed border-moss bg-ivory/70 p-3">
+          <div className="campus-grid mt-4 flex min-h-[132px] items-center justify-center overflow-hidden rounded-[14px] border border-dashed border-moss bg-ivory/70 p-3">
             {lostPhoto ? (
               <div className="w-full">
                 <div
                   role="img"
                   aria-label={`Local preview of ${lostLabel || "lost item"}`}
-                  className="aspect-[4/3] w-full rounded-[3px] border border-line bg-cover bg-center"
+                  className="aspect-[4/3] w-full rounded-[12px] border border-line bg-cover bg-center"
                   style={{ backgroundImage: `url(${lostPhoto.url})` }}
                 />
                 <div className="mt-2 flex items-center justify-between gap-2">

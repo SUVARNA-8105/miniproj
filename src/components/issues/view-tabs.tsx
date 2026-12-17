@@ -41,7 +41,7 @@ export function ViewTabs({
             {view.label}
             {typeof view.count === "number" ? (
               <span
-                className={`rounded-[3px] px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                className={`rounded-[12px] px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
                   active ? "bg-forest text-paper" : "bg-ivory text-moss"
                 }`}
               >

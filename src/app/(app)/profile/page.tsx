@@ -48,7 +48,7 @@ export default async function ProfilePage() {
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-md border border-sage bg-sage/40 text-forest">
+            <span className="flex h-14 w-14 items-center justify-center rounded-[22px] border border-sage bg-sage/40 text-forest">
               <Icon className="h-6 w-6" aria-hidden />
             </span>
             <div>
@@ -87,13 +87,13 @@ export default async function ProfilePage() {
           <div className="flex flex-wrap gap-3 border-t border-line pt-5">
             <Link
               href={user.role === "ADMIN" ? "/admin" : user.role === "MAINTENANCE" ? "/staff" : "/student"}
-              className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-forest px-4 text-sm font-medium text-paper transition-colors duration-150 hover:bg-evergreen"
+              className="inline-flex h-11 items-center gap-2 rounded-[14px] bg-forest px-4 text-sm font-medium text-paper transition-colors duration-150 hover:bg-forest/90"
             >
               Open workspace
             </Link>
             <Link
               href="/notifications"
-              className="inline-flex h-11 items-center gap-2 rounded-[4px] border border-line bg-paper px-4 text-sm font-medium text-forest transition-colors duration-150 hover:bg-ivory"
+              className="inline-flex h-11 items-center gap-2 rounded-[14px] border border-line bg-paper px-4 text-sm font-medium text-forest transition-colors duration-150 hover:bg-ivory"
             >
               <Bell className="h-4 w-4" aria-hidden />
               Notifications
