@@ -116,8 +116,11 @@ export default async function AdminPage({
               }}
               views={[
                 { value: "all", label: "All", count: stats.total },
-                { value: "new", label: "New", count: byStatus.REPORTED ?? 0 },
-                { value: "review", label: "In review", count: byStatus.UNDER_REVIEW ?? 0 },
+                {
+                  value: "pending",
+                  label: "Pending approval",
+                  count: (byStatus.REPORTED ?? 0) + (byStatus.UNDER_REVIEW ?? 0),
+                },
                 { value: "high", label: "High priority", count: stats.highPriority },
                 { value: "approved", label: "To assign", count: byStatus.APPROVED ?? 0 },
                 { value: "assigned", label: "Assigned", count: byStatus.ASSIGNED ?? 0 },
@@ -127,6 +130,7 @@ export default async function AdminPage({
                   count: (byStatus.ASSIGNED ?? 0) + (byStatus.IN_PROGRESS ?? 0) + (byStatus.ON_HOLD ?? 0),
                 },
                 { value: "resolved", label: "Resolved", count: byStatus.RESOLVED ?? 0 },
+                { value: "rejected", label: "Rejected", count: byStatus.REJECTED ?? 0 },
               ]}
             />
 

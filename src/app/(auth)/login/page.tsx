@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, GraduationCap, ShieldCheck, Wrench } from "lucide-react";
 
 import { demoLoginAction } from "@/app/actions/auth";
@@ -71,11 +72,23 @@ export default function LoginPage() {
           </div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-moss">Workspace access</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-forest">Welcome back</h1>
-          <p className="mt-2 text-sm text-ink-soft">Sign in with a demo account or your campus email.</p>
+          <p className="mt-2 text-sm text-ink-soft">
+            Sign in with your username or email, or use a demo account.
+          </p>
 
           <div className="mt-8">
             <LoginForm />
           </div>
+
+          <p className="mt-5 text-center text-[12px] text-ink-soft">
+            New student?{" "}
+            <Link
+              href="/register"
+              className="font-medium text-forest underline decoration-line underline-offset-4 hover:decoration-forest"
+            >
+              Create an account
+            </Link>
+          </p>
 
           <div className="my-7 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-moss">
             <span className="h-px flex-1 bg-line" />

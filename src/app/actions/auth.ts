@@ -4,34 +4,132 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { demoAccounts } from "@/lib/demo-accounts";
-import { verifyPassword } from "@/lib/password";
+import { hashPassword, verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 import { clearSession, createSession } from "@/lib/session";
 
 const credentials = z.object({
-  email: z.string().trim().toLowerCase().email(),
+  identifier: z.string().trim().min(1).max(200),
   password: z.string().min(1).max(200),
 });
 
 export type LoginState = { error?: string };
 
+function identifierWhere(raw: string) {
+  const identifier = raw.trim().toLowerCase();
+  return identifier.includes("@")
+    ? ({ email: { equals: identifier, mode: "insensitive" as const } } as const)
+    : ({ username: identifier } as const);
+}
+
 export async function loginAction(_state: LoginState, formData: FormData): Promise<LoginState> {
+  const rawIdentifier = formData.get("identifier") ?? formData.get("email");
   const parsed = credentials.safeParse({
-    email: formData.get("email"),
+    identifier: typeof rawIdentifier === "string" ? rawIdentifier : "",
     password: formData.get("password"),
   });
-  if (!parsed.success) return { error: "Enter a valid email and password." };
+  if (!parsed.success) {
+    return { error: "Enter your email or username and password." };
+  }
 
-  const user = await prisma.user.findUnique({
-    where: { email: parsed.data.email },
+  const user = await prisma.user.findFirst({
+    where: identifierWhere(parsed.data.identifier),
     select: { id: true, isActive: true, passwordHash: true },
   });
 
   if (!user || !user.isActive || !verifyPassword(parsed.data.password, user.passwordHash)) {
-    return { error: "Email or password is incorrect." };
+    return { error: "Incorrect email, username, or password." };
   }
 
   await createSession(user.id);
+  redirect("/dashboard");
+}
+
+const registerSchema = z
+  .object({
+    name: z.string().trim().min(2, "Enter your full name.").max(80, "Keep your name under 80 characters."),
+    username: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(
+        /^[a-z0-9][a-z0-9._-]{2,29}$/,
+        "Use 3–30 lowercase letters, numbers, dots, dashes or underscores.",
+      ),
+    email: z.string().trim().toLowerCase().email("Enter a valid email address."),
+    password: z.string().min(8, "Use at least 8 characters.").max(200),
+    confirmPassword: z.string().min(1, "Confirm your password."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
+export type RegisterState = { error?: string; fieldErrors?: Record<string, string> };
+
+function fieldErrors(error: z.ZodError): RegisterState {
+  const flat = z.flattenError(error) as { fieldErrors: Record<string, string[] | undefined> };
+  const result: Record<string, string> = {};
+  for (const [key, messages] of Object.entries(flat.fieldErrors)) {
+    if (messages?.[0]) result[key] = messages[0];
+  }
+  return { error: "Check the highlighted fields.", fieldErrors: result };
+}
+
+export async function registerAction(
+  _state: RegisterState,
+  formData: FormData,
+): Promise<RegisterState> {
+  const parsed = registerSchema.safeParse({
+    name: formData.get("name"),
+    username: formData.get("username"),
+    email: formData.get("email"),
+    password: formData.get("password"),
+    confirmPassword: formData.get("confirmPassword"),
+  });
+  if (!parsed.success) return fieldErrors(parsed.error);
+  const input = parsed.data;
+
+  const [emailTaken, usernameTaken] = await Promise.all([
+    prisma.user.findFirst({
+      where: { email: { equals: input.email, mode: "insensitive" } },
+      select: { id: true },
+    }),
+    prisma.user.findUnique({ where: { username: input.username }, select: { id: true } }),
+  ]);
+
+  const conflicts: Record<string, string> = {};
+  if (emailTaken) conflicts.email = "An account with this email already exists.";
+  if (usernameTaken) conflicts.username = "That username is already taken.";
+  if (Object.keys(conflicts).length > 0) {
+    return { error: "Choose a different username or email.", fieldErrors: conflicts };
+  }
+
+  try {
+    // Public registration always creates a STUDENT; elevated roles are provisioned separately.
+    const user = await prisma.user.create({
+      data: {
+        name: input.name,
+        username: input.username,
+        email: input.email,
+        passwordHash: hashPassword(input.password),
+        role: "STUDENT",
+      },
+      select: { id: true },
+    });
+    await createSession(user.id);
+  } catch (error) {
+    const code = (error as { code?: string }).code;
+    if (code === "P2002") {
+      return {
+        error: "That username or email is already in use.",
+        fieldErrors: { username: "Try another username.", email: "Try another email." },
+      };
+    }
+    console.error("registerAction failed", error);
+    return { error: "The account could not be created. Please try again." };
+  }
+
   redirect("/dashboard");
 }
 

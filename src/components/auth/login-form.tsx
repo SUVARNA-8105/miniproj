@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { LockKeyhole, Mail } from "lucide-react";
+import { LockKeyhole, UserRound } from "lucide-react";
 
 import { loginAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
@@ -22,17 +22,18 @@ export function LoginForm() {
   return (
     <form action={action} className="space-y-4">
       <div>
-        <label htmlFor="email" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss">
-          Email address
+        <label htmlFor="identifier" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss">
+          Email or username
         </label>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-moss" />
+          <UserRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-moss" />
           <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@campus.edu"
+            id="identifier"
+            name="identifier"
+            type="text"
+            autoComplete="username"
+            required
+            placeholder="student or you@campus.edu"
             className="h-11 w-full rounded-[4px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
           />
         </div>
@@ -48,6 +49,7 @@ export function LoginForm() {
             name="password"
             type="password"
             autoComplete="current-password"
+            required
             placeholder="Demo password: Campus@2026"
             className="h-11 w-full rounded-[4px] border border-line bg-paper pl-9 pr-3 text-sm text-forest outline-none placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
           />

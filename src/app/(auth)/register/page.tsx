@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { RegisterForm } from "@/components/auth/register-form";
+
+export default function RegisterPage() {
+  return (
+    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+      <section className="campus-grid relative hidden flex-col justify-between overflow-hidden bg-evergreen p-10 text-rail lg:flex">
+        <div className="relative z-10">
+          <Brand tone="light" href="/login" />
+        </div>
+        <div className="relative z-10 max-w-lg">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-rail-accent">
+            Student workspace
+          </p>
+          <p className="mt-5 text-[42px] font-semibold leading-[1.05] tracking-[-0.04em]">
+            Report it. Track it. See it fixed.
+          </p>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-rail-muted">
+            Create a student account to report campus issues, follow every status update, and
+            recover lost belongings.
+          </p>
+        </div>
+        <p className="relative z-10 border-t border-paper/15 pt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-rail-muted">
+          One campus · one platform
+        </p>
+      </section>
+
+      <section className="relative flex items-center justify-center px-5 py-10 sm:px-10 lg:px-14">
+        <div className="absolute right-5 top-5 sm:right-10 sm:top-8">
+          <ThemeToggle />
+        </div>
+        <div className="w-full max-w-md">
+          <div className="mb-10 lg:hidden">
+            <Brand tone="dark" href="/login" />
+          </div>
+          <Link
+            href="/login"
+            className="inline-flex items-center gap-2 text-xs font-medium text-ink-soft transition-colors hover:text-forest"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            Back to sign in
+          </Link>
+          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-moss">
+            New account
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-forest">
+            Create your account
+          </h1>
+          <p className="mt-2 text-sm text-ink-soft">
+            Sign up as a student. Staff and administrator accounts are provisioned separately.
+          </p>
+
+          <div className="mt-8">
+            <RegisterForm />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

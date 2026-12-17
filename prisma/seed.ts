@@ -45,14 +45,14 @@ const locations = [
 ];
 
 const users = [
-  { name: "Aarav Sharma", email: "student@campuspulse.demo", role: "STUDENT" as const, department: null },
-  { name: "Meera Iyer", email: "admin@campuspulse.demo", role: "ADMIN" as const, department: null },
-  { name: "Ravi Kumar", email: "staff@campuspulse.demo", role: "MAINTENANCE" as const, department: "electrical" },
-  { name: "Imran Sheikh", email: "plumbing@campuspulse.demo", role: "MAINTENANCE" as const, department: "plumbing" },
-  { name: "Priya Nair", email: "housekeeping@campuspulse.demo", role: "MAINTENANCE" as const, department: "housekeeping" },
-  { name: "Sana Qureshi", email: "sana@campuspulse.demo", role: "STUDENT" as const, department: null },
-  { name: "Kabir Menon", email: "kabir@campuspulse.demo", role: "STUDENT" as const, department: null },
-  { name: "Isha Rathee", email: "isha@campuspulse.demo", role: "STUDENT" as const, department: null },
+  { name: "Aarav Sharma", username: "student", email: "student@campuspulse.demo", role: "STUDENT" as const, department: null },
+  { name: "Meera Iyer", username: "admin", email: "admin@campuspulse.demo", role: "ADMIN" as const, department: null },
+  { name: "Ravi Kumar", username: "staff", email: "staff@campuspulse.demo", role: "MAINTENANCE" as const, department: "electrical" },
+  { name: "Imran Sheikh", username: "plumbing", email: "plumbing@campuspulse.demo", role: "MAINTENANCE" as const, department: "plumbing" },
+  { name: "Priya Nair", username: "housekeeping", email: "housekeeping@campuspulse.demo", role: "MAINTENANCE" as const, department: "housekeeping" },
+  { name: "Sana Qureshi", username: "sana", email: "sana@campuspulse.demo", role: "STUDENT" as const, department: null },
+  { name: "Kabir Menon", username: "kabir", email: "kabir@campuspulse.demo", role: "STUDENT" as const, department: null },
+  { name: "Isha Rathee", username: "isha", email: "isha@campuspulse.demo", role: "STUDENT" as const, department: null },
 ];
 
 type SeedUpdate = {
@@ -420,12 +420,15 @@ async function main() {
       where: { email: user.email },
       update: {
         name: user.name,
+        username: user.username,
         role: user.role,
+        passwordHash: hashPassword(PASSWORD),
         departmentId: user.department ? departmentIds.get(user.department) : null,
         isActive: true,
       },
       create: {
         name: user.name,
+        username: user.username,
         email: user.email,
         role: user.role,
         departmentId: user.department ? departmentIds.get(user.department) : null,

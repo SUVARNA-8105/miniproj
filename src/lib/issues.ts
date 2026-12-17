@@ -108,6 +108,8 @@ const ACTIVE_STATUSES: IssueStatus[] = [
 function viewFilter(view: string | undefined, role: Role): Prisma.IssueWhereInput {
   if (role === "ADMIN") {
     switch (view) {
+      case "pending":
+        return { status: { in: ["REPORTED", "UNDER_REVIEW"] } };
       case "new":
         return { status: "REPORTED" };
       case "review":
@@ -125,6 +127,8 @@ function viewFilter(view: string | undefined, role: Role): Prisma.IssueWhereInpu
         return { status: { in: ["ASSIGNED", "IN_PROGRESS", "ON_HOLD"] } };
       case "resolved":
         return { status: "RESOLVED" };
+      case "rejected":
+        return { status: "REJECTED" };
       default:
         return {};
     }
