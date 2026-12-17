@@ -20,6 +20,7 @@ export const issueSummaryInclude = {
   reportedBy: { select: { id: true, name: true } },
   assignedTo: { select: { id: true, name: true } },
   department: { select: { id: true, name: true } },
+  location: { select: { lat: true, lng: true } },
   images: {
     where: { kind: "REPORT" },
     select: { id: true, mimeType: true },
