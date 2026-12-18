@@ -44,6 +44,9 @@ export function LostItemForm() {
   const inputRef = useRef<HTMLInputElement>(null);
   const photoRef = useRef(photo);
   photoRef.current = photo;
+  const categoryRef = useRef<HTMLSelectElement>(null);
+  const categoryValueRef = useRef(values.category);
+  categoryValueRef.current = values.category;
   const fieldErrors = state.fieldErrors ?? {};
 
   function syncPhotoInput(next: { file: File; url: string } | null) {
@@ -60,11 +63,13 @@ export function LostItemForm() {
     };
   }, []);
 
-  // React resets uncontrolled form fields when a form action runs. Controlled
-  // values above survive that reset; put the selected file back in the input
-  // once the action returns so a retry submits the photo shown in the preview.
+  // React resets form fields when a form action runs. Controlled values above
+  // survive that reset, but the category select can stay on the placeholder in
+  // the DOM because its value prop did not change; restore it alongside the
+  // selected file once the action returns so a retry submits what is shown.
   useEffect(() => {
     syncPhotoInput(photoRef.current);
+    if (categoryRef.current) categoryRef.current.value = categoryValueRef.current;
   }, [state]);
 
   function updateValue(
@@ -132,6 +137,7 @@ export function LostItemForm() {
             Category <span className="text-alert">*</span>
           </label>
           <select
+            ref={categoryRef}
             id="category"
             name="category"
             required
