@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "motion/react";
 
 export type ViewTab = { value: string; label: string; count?: number };
 
@@ -48,7 +51,14 @@ export function ViewTabs({
                 {view.count}
               </span>
             ) : null}
-            {active ? <span className="absolute inset-x-0 bottom-0 h-0.5 bg-pulse" aria-hidden /> : null}
+            {active ? (
+              <motion.span
+                layoutId="view-tab-underline"
+                className="absolute inset-x-0 bottom-0 h-0.5 bg-pulse"
+                transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                aria-hidden
+              />
+            ) : null}
           </Link>
         );
       })}

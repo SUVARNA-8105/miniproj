@@ -6,6 +6,7 @@ import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LoginForm } from "@/components/auth/login-form";
 import { demoAccounts } from "@/lib/demo-accounts";
+import { riseDelay } from "@/lib/motion";
 
 const roleIcons = {
   STUDENT: GraduationCap,
@@ -30,17 +31,19 @@ export default function LoginPage() {
             fill="none"
             stroke="#f6f6f4"
             strokeWidth="2"
+            pathLength={1}
+            className="cp-draw"
           />
           <circle cx="180" cy="40" r="5" fill="#f6f6f4" />
           <circle cx="330" cy="200" r="5" fill="#a9a9a5" />
           <circle cx="480" cy="90" r="5" fill="#f6f6f4" />
         </svg>
 
-        <div className="relative z-10">
+        <div className="relative z-10 cp-rise">
           <Brand tone="light" href="/login" />
         </div>
 
-        <div className="relative z-10 max-w-lg">
+        <div className="relative z-10 max-w-lg cp-rise" style={riseDelay(1)}>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-rail-muted">
             One campus · one platform
           </p>
@@ -52,7 +55,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <ol className="relative z-10 grid gap-4 border-t border-rail/15 pt-6 sm:grid-cols-3">
+        <ol className="relative z-10 grid gap-4 border-t border-rail/15 pt-6 sm:grid-cols-3 cp-rise" style={riseDelay(2)}>
           {capabilities.map((item) => (
             <li key={item.number}>
               <p className="text-[10px] font-semibold text-rail-muted">{item.number}</p>
@@ -67,7 +70,7 @@ export default function LoginPage() {
         <div className="absolute right-5 top-5 sm:right-10 sm:top-8">
           <ThemeToggle />
         </div>
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md cp-rise" style={riseDelay(1)}>
           <div className="mb-10 lg:hidden">
             <Brand tone="dark" href="/login" />
           </div>
@@ -105,7 +108,7 @@ export default function LoginPage() {
                   <input type="hidden" name="email" value={user.email} />
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-between rounded-[18px] border border-line bg-paper/70 px-3.5 py-3 text-left shadow-[inset_0_0_0_1px_var(--cp-rim)] backdrop-blur-xl transition-colors duration-150 hover:bg-paper"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] border border-line bg-paper/70 px-3.5 py-3 text-left shadow-[inset_0_0_0_1px_var(--cp-rim)] backdrop-blur-xl transition duration-150 hover:-translate-y-px hover:bg-paper active:scale-[0.99]"
                   >
                     <span className="flex items-center gap-3">
                       <span className="rounded-full border border-line bg-ivory p-2 text-forest">
@@ -116,7 +119,7 @@ export default function LoginPage() {
                         <span className="block font-mono text-[10px] text-moss">{user.title}</span>
                       </span>
                     </span>
-                    <ArrowRight className="h-4 w-4 text-moss" aria-hidden />
+                    <ArrowRight className="h-4 w-4 text-moss transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden />
                   </button>
                 </form>
               );

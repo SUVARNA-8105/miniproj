@@ -15,6 +15,7 @@ import {
   getStaffStats,
   type IssueQuery,
 } from "@/lib/issues";
+import { riseDelay } from "@/lib/motion";
 import { requireRole } from "@/lib/session";
 
 function one(value: string | string[] | undefined) {
@@ -122,8 +123,10 @@ export default async function StaffPage({
               />
             ) : (
               <div>
-                {issues.map((issue) => (
-                  <IssueCard key={issue.id} issue={issue} showReporter />
+                {issues.map((issue, index) => (
+                  <div key={issue.id} className="cp-rise" style={riseDelay(index)}>
+                    <IssueCard issue={issue} showReporter />
+                  </div>
                 ))}
               </div>
             )}

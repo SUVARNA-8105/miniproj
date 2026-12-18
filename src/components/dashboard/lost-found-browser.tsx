@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ItemTile } from "@/components/dashboard/item-tile";
 import { demoFoundItems, demoLostItems, demoMatches } from "@/lib/demo-data";
+import { riseDelay } from "@/lib/motion";
 
 type Tab = "LOST" | "FOUND" | "MATCHES";
 
@@ -69,7 +70,7 @@ export function LostFoundBrowser() {
       {tab === "MATCHES" ? (
         <div className="space-y-5">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <article className="border-y-2 border-pulse bg-paper p-5 sm:p-6">
+            <article className="cp-rise border-y-2 border-pulse bg-paper p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-moss">
@@ -90,7 +91,7 @@ export function LostFoundBrowser() {
               </div>
               <div className="mt-5 h-1.5 bg-line">
                 <div
-                  className="h-full bg-forest transition-[width] duration-150 ease-out"
+                  className="cp-fill h-full bg-forest transition-[width] duration-150 ease-out"
                   style={{ width: `${featured.score}%` }}
                 />
               </div>
@@ -180,8 +181,10 @@ export function LostFoundBrowser() {
             />
           ) : (
             <div className="border-y border-line px-1">
-              {visible.map((item) => (
-                <ItemTile key={item.id} item={item} />
+              {visible.map((item, index) => (
+                <div key={item.id} className="cp-rise" style={riseDelay(index)}>
+                  <ItemTile item={item} />
+                </div>
               ))}
             </div>
           )}

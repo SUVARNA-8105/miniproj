@@ -4,16 +4,17 @@ import { ArrowLeft } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { RegisterForm } from "@/components/auth/register-form";
+import { riseDelay } from "@/lib/motion";
 
 export default function RegisterPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       <section className="relative hidden flex-col justify-between overflow-hidden bg-evergreen p-10 text-rail lg:flex">
         <span className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-rail/5 blur-3xl" aria-hidden />
-        <div className="relative z-10">
+        <div className="relative z-10 cp-rise">
           <Brand tone="light" href="/login" />
         </div>
-        <div className="relative z-10 max-w-lg">
+        <div className="relative z-10 max-w-lg cp-rise" style={riseDelay(1)}>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-rail-muted">
             Student workspace
           </p>
@@ -25,7 +26,7 @@ export default function RegisterPage() {
             recover lost belongings.
           </p>
         </div>
-        <p className="relative z-10 border-t border-rail/15 pt-6 text-[10px] font-semibold uppercase tracking-[0.16em] text-rail-muted">
+        <p className="relative z-10 border-t border-rail/15 pt-6 text-[10px] font-semibold uppercase tracking-[0.16em] text-rail-muted cp-rise" style={riseDelay(2)}>
           One campus · one platform
         </p>
       </section>
@@ -34,7 +35,7 @@ export default function RegisterPage() {
         <div className="absolute right-5 top-5 sm:right-10 sm:top-8">
           <ThemeToggle />
         </div>
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md cp-rise" style={riseDelay(1)}>
           <div className="mb-10 lg:hidden">
             <Brand tone="dark" href="/login" />
           </div>

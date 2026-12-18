@@ -27,7 +27,7 @@ export function IssueCard({
   return (
     <Link
       href={`/issues/${issue.id}`}
-      className="group flex min-h-[92px] gap-3 border-b border-line px-4 py-4 transition-colors duration-150 hover:bg-sage/25 sm:gap-4 sm:px-5"
+      className="group flex min-h-[92px] gap-3 border-b border-line px-4 py-4 transition duration-150 hover:-translate-y-px hover:bg-sage/25 hover:shadow-[0_10px_24px_-22px_rgba(0,0,0,.45)] active:scale-[0.995] sm:gap-4 sm:px-5"
     >
       {image ? (
         <Image

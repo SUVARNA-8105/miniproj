@@ -9,6 +9,7 @@ import { IssueCard } from "@/components/issues/issue-card";
 import { IssueFilters } from "@/components/issues/issue-filters";
 import { ViewTabs } from "@/components/issues/view-tabs";
 import { getBuildings, getIssueCount, getIssues, getStudentStats, type IssueQuery } from "@/lib/issues";
+import { riseDelay } from "@/lib/motion";
 import { requireRole } from "@/lib/session";
 
 function one(value: string | string[] | undefined) {
@@ -131,8 +132,10 @@ export default async function StudentPage({
             />
           ) : (
             <div>
-              {issues.map((issue) => (
-                <IssueCard key={issue.id} issue={issue} />
+              {issues.map((issue, index) => (
+                <div key={issue.id} className="cp-rise" style={riseDelay(index)}>
+                  <IssueCard issue={issue} />
+                </div>
               ))}
             </div>
           )}

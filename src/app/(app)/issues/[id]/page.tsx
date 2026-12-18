@@ -108,7 +108,7 @@ export default async function IssueDetailPage({
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-8">
-          <section aria-labelledby="progress" className="border border-line bg-paper p-4 sm:p-5">
+          <section aria-labelledby="progress" className="border border-line bg-paper p-4 sm:p-5 cp-rise">
             <SectionHeading id="progress" eyebrow="Progress" title={STATUS_META[issue.status].label} description={STATUS_META[issue.status].description} />
             <div className="mt-5">
               <StatusStepper status={issue.status} />

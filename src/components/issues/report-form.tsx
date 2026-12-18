@@ -60,7 +60,7 @@ export function ReportForm({ buildings }: { buildings: string[] }) {
       {state.error ? (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2.5 text-[13px] text-alert"
+          className="cp-rise flex items-start gap-2 rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2.5 text-[13px] text-alert"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>{state.error}</span>
@@ -174,7 +174,7 @@ export function ReportForm({ buildings }: { buildings: string[] }) {
           <div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {photos.map((photo) => (
-                <div key={photo.url} className="relative overflow-hidden rounded-[12px] border border-line">
+                <div key={photo.url} className="cp-pop relative overflow-hidden rounded-[12px] border border-line">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photo.url} alt="" className="h-24 w-full object-cover" />
                   <button

@@ -17,6 +17,7 @@ import {
   getIssues,
   type IssueQuery,
 } from "@/lib/issues";
+import { riseDelay } from "@/lib/motion";
 import { requireRole } from "@/lib/session";
 
 function one(value: string | string[] | undefined) {
@@ -153,8 +154,10 @@ export default async function AdminPage({
               />
             ) : (
               <div>
-                {issues.map((issue) => (
-                  <IssueCard key={issue.id} issue={issue} showReporter showAssignee />
+                {issues.map((issue, index) => (
+                  <div key={issue.id} className="cp-rise" style={riseDelay(index)}>
+                    <IssueCard issue={issue} showReporter showAssignee />
+                  </div>
                 ))}
               </div>
             )}
@@ -168,7 +171,7 @@ export default async function AdminPage({
               {categoryRows.length === 0 ? (
                 <li className="text-[12px] text-ink-soft">No active reports right now.</li>
               ) : (
-                categoryRows.map((row) => (
+                categoryRows.map((row, index) => (
                   <li key={row.category}>
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="text-[12px] font-medium text-forest">
@@ -178,8 +181,8 @@ export default async function AdminPage({
                     </div>
                     <div className="mt-1.5 h-1.5 rounded-full bg-ivory">
                       <div
-                        className="h-1.5 rounded-full bg-forest"
-                        style={{ width: `${Math.max(6, (row.value / maxCategory) * 100)}%` }}
+                        className="h-1.5 rounded-full bg-forest cp-fill"
+                        style={{ width: `${Math.max(6, (row.value / maxCategory) * 100)}%`, ...riseDelay(index + 1) }}
                       />
                     </div>
                   </li>
@@ -194,7 +197,7 @@ export default async function AdminPage({
               {stats.byBuilding.length === 0 ? (
                 <li className="text-[12px] text-ink-soft">No active reports right now.</li>
               ) : (
-                stats.byBuilding.map((row) => (
+                stats.byBuilding.map((row, index) => (
                   <li key={row.building}>
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="truncate text-[12px] font-medium text-forest">{row.building}</span>
@@ -202,8 +205,8 @@ export default async function AdminPage({
                     </div>
                     <div className="mt-1.5 h-1.5 rounded-full bg-ivory">
                       <div
-                        className="h-1.5 rounded-full bg-pulse"
-                        style={{ width: `${Math.max(6, (row.count / maxBuilding) * 100)}%` }}
+                        className="h-1.5 rounded-full bg-pulse cp-fill"
+                        style={{ width: `${Math.max(6, (row.count / maxBuilding) * 100)}%`, ...riseDelay(index + 1) }}
                       />
                     </div>
                   </li>

@@ -19,6 +19,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -90,7 +91,7 @@ export function AppShell({
     .map((part) => part[0])
     .join("");
 
-  function renderSidebar(mini: boolean) {
+  function renderSidebar(mini: boolean, scope: string) {
     return (
       <div className="relative flex h-full flex-col overflow-hidden bg-evergreen text-rail">
         <div
@@ -126,10 +127,18 @@ export function AppShell({
                 aria-current={active ? "page" : undefined}
                 aria-label={mini ? item.label : undefined}
                 title={mini ? item.label : undefined}
-                className={`relative mb-1 flex min-h-11 items-center gap-3 rounded-full px-3 text-[14px] transition-colors duration-150 ${
-                  active ? activeItem : idleItem
+                className={`relative isolate mb-1 flex min-h-11 items-center gap-3 rounded-full px-3 text-[14px] transition-colors duration-150 ${
+                  active ? "text-rail" : idleItem
                 } ${mini ? "justify-center px-0" : ""}`}
               >
+                {active ? (
+                  <motion.span
+                    layoutId={`nav-active-${scope}`}
+                    className="absolute inset-0 -z-10 rounded-full bg-rail/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,.06)]"
+                    transition={{ type: "spring", stiffness: 480, damping: 38 }}
+                    aria-hidden
+                  />
+                ) : null}
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
                 {mini ? null : item.label}
                 {active && !mini ? (
@@ -153,10 +162,18 @@ export function AppShell({
             aria-current={pathname === "/profile" ? "page" : undefined}
             aria-label={mini ? "My profile" : undefined}
             title={mini ? "My profile" : undefined}
-            className={`mb-1 flex min-h-11 items-center gap-3 rounded-full px-3 text-[14px] transition-colors duration-150 ${
-              pathname === "/profile" ? activeItem : idleItem
+            className={`relative isolate mb-1 flex min-h-11 items-center gap-3 rounded-full px-3 text-[14px] transition-colors duration-150 ${
+              pathname === "/profile" ? "text-rail" : idleItem
             } ${mini ? "justify-center px-0" : ""}`}
           >
+            {pathname === "/profile" ? (
+              <motion.span
+                layoutId={`nav-active-${scope}`}
+                className="absolute inset-0 -z-10 rounded-full bg-rail/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,.06)]"
+                transition={{ type: "spring", stiffness: 480, damping: 38 }}
+                aria-hidden
+              />
+            ) : null}
             <UserRound className="h-4 w-4 shrink-0" aria-hidden />
             {mini ? null : "My profile"}
             {pathname === "/profile" && !mini ? (
@@ -231,22 +248,37 @@ export function AppShell({
           collapsed ? "w-[72px]" : "w-[248px]"
         }`}
       >
-        {renderSidebar(collapsed)}
+        {renderSidebar(collapsed, "desktop")}
       </aside>
 
-      {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-scrim/60 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-            aria-label="Close navigation overlay"
-          />
-          <aside className="absolute inset-y-3 left-3 w-[264px] overflow-hidden rounded-[26px] shadow-[0_28px_60px_-20px_rgba(0,0,0,.6)]">
-            {renderSidebar(false)}
-          </aside>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            key="mobile-nav"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-50 lg:hidden"
+          >
+            <button
+              type="button"
+              className="absolute inset-0 bg-scrim/60 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+              aria-label="Close navigation overlay"
+            />
+            <motion.aside
+              initial={{ x: -28 }}
+              animate={{ x: 0 }}
+              exit={{ x: -28 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-y-3 left-3 w-[264px] overflow-hidden rounded-[26px] shadow-[0_28px_60px_-20px_rgba(0,0,0,.6)]"
+            >
+              {renderSidebar(false, "mobile")}
+            </motion.aside>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <div
         className={`min-h-screen transition-[padding] duration-200 ease-out ${
@@ -293,7 +325,7 @@ export function AppShell({
           >
             <Bell className="h-5 w-5" aria-hidden />
             {unreadCount > 0 ? (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pulse px-1 font-mono text-[9px] font-bold text-paper">
+              <span key={unreadCount} className="cp-pop absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-pulse px-1 font-mono text-[9px] font-bold text-paper">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             ) : null}

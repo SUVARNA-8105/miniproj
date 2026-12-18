@@ -16,6 +16,7 @@ import {
 import { SectionHeading } from "@/components/dashboard/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { demoFoundItems } from "@/lib/demo-data";
+import { riseDelay } from "@/lib/motion";
 
 const itemIcons: Record<string, typeof Package> = {
   Electronics: Headphones,
@@ -79,7 +80,7 @@ export function LostFoundImageBoard() {
       <div className="mt-4 grid items-start gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <div className="border-y border-line">
           <div className="grid gap-px bg-line sm:grid-cols-2">
-            {demoFoundItems.map((item) => {
+            {demoFoundItems.map((item, index) => {
               const Icon = itemIcons[item.category] ?? Package;
               const photo = foundPhotos[item.id];
               const active = item.id === selected.id;
@@ -90,16 +91,17 @@ export function LostFoundImageBoard() {
                   onClick={() => setSelectedId(item.id)}
                   aria-pressed={active}
                   aria-label={`Select ${item.name} photo slot`}
-                  className={`cursor-pointer bg-paper p-3 text-left transition-colors duration-150 hover:bg-sage/30 ${
+                  className={`cp-rise cursor-pointer bg-paper p-3 text-left transition-colors duration-150 hover:bg-sage/30 ${
                     active ? "ring-1 ring-inset ring-pulse" : ""
                   }`}
+                  style={riseDelay(index)}
                 >
                   <div className="campus-grid relative aspect-[4/3] overflow-hidden rounded-[14px] border border-line bg-sage/30">
                     {photo ? (
                       <div
                         role="img"
                         aria-label={`Local photo preview for ${item.name}`}
-                        className="absolute inset-0 bg-cover bg-center"
+                        className="cp-fade absolute inset-0 bg-cover bg-center"
                         style={{ backgroundImage: `url(${photo})` }}
                       />
                     ) : (
@@ -202,7 +204,7 @@ export function LostFoundImageBoard() {
 
           <div className="campus-grid mt-4 flex min-h-[132px] items-center justify-center overflow-hidden rounded-[14px] border border-dashed border-moss bg-ivory/70 p-3">
             {lostPhoto ? (
-              <div className="w-full">
+              <div className="cp-fade w-full">
                 <div
                   role="img"
                   aria-label={`Local preview of ${lostLabel || "lost item"}`}

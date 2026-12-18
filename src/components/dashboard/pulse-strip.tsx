@@ -1,3 +1,5 @@
+import { CountUp } from "@/components/ui/count-up";
+
 export function PulseStrip({
   label,
   items,
@@ -21,6 +23,8 @@ export function PulseStrip({
           fill="none"
           stroke="#f6f6f4"
           strokeWidth="1.5"
+          pathLength={1}
+          className="cp-draw"
         />
       </svg>
       <div className="relative flex flex-wrap items-stretch">
@@ -38,7 +42,7 @@ export function PulseStrip({
                 {item.label}
               </p>
               <p className="mt-2 text-[30px] font-semibold tabular-nums leading-none tracking-[-0.04em]">
-                {item.value}
+                {typeof item.value === "number" ? <CountUp value={item.value} /> : item.value}
               </p>
               {item.note ? <p className="mt-2 text-[12px] text-rail-muted">{item.note}</p> : null}
             </div>

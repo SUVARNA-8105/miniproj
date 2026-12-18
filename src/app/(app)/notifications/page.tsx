@@ -19,6 +19,7 @@ import {
   markNotificationReadAction,
 } from "@/app/actions/notifications";
 import { formatDateTime } from "@/lib/format";
+import { riseDelay } from "@/lib/motion";
 import { getNotifications, getUnreadCount } from "@/lib/notifications";
 import { requireUser } from "@/lib/session";
 
@@ -90,15 +91,16 @@ export default async function NotificationsPage() {
             />
           ) : (
             <ul className="divide-y divide-line">
-              {notifications.map((notification) => {
+              {notifications.map((notification, index) => {
                 const Icon = icons[notification.type] ?? Bell;
                 const unreadItem = !notification.readAt;
                 return (
                   <li
                     key={notification.id}
-                    className={`flex gap-3 px-4 py-4 sm:px-5 ${
+                    className={`flex gap-3 px-4 py-4 sm:px-5 cp-rise ${
                       unreadItem ? "bg-sage/20" : ""
                     }`}
+                    style={riseDelay(index)}
                   >
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${

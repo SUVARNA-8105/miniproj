@@ -24,7 +24,7 @@ function SubmitButton() {
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1 text-[11px] font-medium text-alert">{message}</p>;
+  return <p className="cp-rise mt-1 text-[11px] font-medium text-alert">{message}</p>;
 }
 
 export function RegisterForm() {
@@ -34,7 +34,7 @@ export function RegisterForm() {
   return (
     <form action={action} className="space-y-4">
       {state.error ? (
-        <p role="alert" className="rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-alert">
+        <p role="alert" className="cp-rise rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-alert">
           {state.error}
         </p>
       ) : null}

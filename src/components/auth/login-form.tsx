@@ -56,7 +56,7 @@ export function LoginForm() {
         </div>
       </div>
       {state.error ? (
-        <p role="alert" className="rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-alert">
+        <p role="alert" className="cp-rise rounded-[14px] border border-alert/40 bg-alert/10 px-3 py-2 text-xs text-alert">
           {state.error}
         </p>
       ) : null}
