@@ -28,6 +28,20 @@ The Lost & Found surfaces remain Phase 1 previews. They are not part of the Phas
 
 Requirements: Node.js 20+, npm 10+, and PostgreSQL. On a machine without a local PostgreSQL install, the repo includes embedded PostgreSQL for development.
 
+## Deploy on Vercel
+
+1. Create a Postgres database (Neon/Vercel Postgres/Supabase) and copy its connection string.
+2. In Vercel, import the repo and set **Root Directory** to `campuspulse-ai` (this folder is the app root).
+3. Add environment variables:
+   - `DATABASE_URL` = your hosted Postgres connection string
+   - `SESSION_SECRET` = a long random string
+   - `AI_PROVIDER` = `none`
+   - `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` = a Google Maps JavaScript API key (optional; without it the map shows a "key not configured" notice). Restrict the key by HTTP referrer.
+4. Deploy. The `vercel-build` script runs `prisma generate && prisma migrate deploy && next build --turbopack`, so pending migrations are applied during the build.
+5. (Optional) Seed demo data once from your machine against the hosted DB: set `DATABASE_URL` to the hosted DB and run `npm run db:setup`.
+
+**Note:** report photos and lost-item photos are stored on local disk (`uploads/`). On Vercel this storage is ephemeral, so uploaded images may not persist across deploys/instances. Use Railway/Render/Fly with persistent disk if you need durable uploads before blob storage is added.
+
 ```bash
 git clone https://github.com/syedfaizan-123/campuspules-AI.git
 cd campuspules-AI/campuspulse-ai
