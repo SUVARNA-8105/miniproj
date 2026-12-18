@@ -17,7 +17,7 @@ import { prisma } from "@/lib/prisma";
 import type { SessionUser } from "@/lib/session";
 
 export const issueSummaryInclude = {
-  reportedBy: { select: { id: true, name: true } },
+  reportedBy: { select: { id: true, name: true, username: true } },
   assignedTo: { select: { id: true, name: true } },
   department: { select: { id: true, name: true } },
   location: { select: { lat: true, lng: true } },
@@ -35,7 +35,7 @@ export const issueSummaryInclude = {
 } satisfies Prisma.IssueInclude;
 
 export const issueDetailInclude = {
-  reportedBy: { select: { id: true, name: true, email: true } },
+  reportedBy: { select: { id: true, name: true, username: true, email: true } },
   assignedTo: { select: { id: true, name: true, email: true } },
   department: { select: { id: true, name: true, slug: true } },
   location: {
