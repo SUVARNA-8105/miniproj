@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AtSign, Bell, Building2, GraduationCap, Mail, ShieldCheck, Wrench } from "lucide-react";
+import { Bell, Building2, GraduationCap, Mail, ShieldCheck, Wrench } from "lucide-react";
 
 import { PageHeading } from "@/components/dashboard/page-heading";
 import { Badge } from "@/components/ui/badge";
@@ -58,13 +58,6 @@ export default async function ProfilePage() {
           </div>
 
           <dl className="grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
-            <div>
-              <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-moss">
-                <AtSign className="h-3 w-3" aria-hidden />
-                Username
-              </dt>
-              <dd className="mt-1 text-sm text-forest">@{user.username}</dd>
-            </div>
             <div>
               <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-moss">
                 <Mail className="h-3 w-3" aria-hidden />

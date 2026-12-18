@@ -17,7 +17,7 @@ import { prisma } from "@/lib/prisma";
 import type { SessionUser } from "@/lib/session";
 
 export const issueSummaryInclude = {
-  reportedBy: { select: { id: true, name: true, username: true } },
+  reportedBy: { select: { id: true, name: true } },
   assignedTo: { select: { id: true, name: true } },
   department: { select: { id: true, name: true } },
   images: {
@@ -34,7 +34,7 @@ export const issueSummaryInclude = {
 } satisfies Prisma.IssueInclude;
 
 export const issueDetailInclude = {
-  reportedBy: { select: { id: true, name: true, username: true, email: true } },
+  reportedBy: { select: { id: true, name: true, email: true } },
   assignedTo: { select: { id: true, name: true, email: true } },
   department: { select: { id: true, name: true, slug: true } },
   location: {
@@ -106,6 +106,30 @@ const ACTIVE_STATUSES: IssueStatus[] = [
 ];
 
 function viewFilter(view: string | undefined, role: Role): Prisma.IssueWhereInput {
+  if (role === "ADMIN") {
+    switch (view) {
+      case "new":
+        return { status: "REPORTED" };
+      case "review":
+        return { status: "UNDER_REVIEW" };
+      case "high":
+        return {
+          priority: { in: ["HIGH", "CRITICAL"] },
+          status: { notIn: ["RESOLVED", "REJECTED"] },
+        };
+      case "approved":
+        return { status: "APPROVED" };
+      case "assigned":
+        return { status: "ASSIGNED" };
+      case "active":
+        return { status: { in: ["ASSIGNED", "IN_PROGRESS", "ON_HOLD"] } };
+      case "resolved":
+        return { status: "RESOLVED" };
+      default:
+        return {};
+    }
+  }
+
   if (role === "MAINTENANCE") {
     switch (view) {
       case "new":
@@ -119,20 +143,11 @@ function viewFilter(view: string | undefined, role: Role): Prisma.IssueWhereInpu
     }
   }
 
-  // Shared queue sections for students (own reports) and administrators (all reports).
   switch (view) {
-    case "pending":
-      return { status: { in: ["REPORTED", "UNDER_REVIEW"] } };
-    case "approved":
-      return { status: "APPROVED" };
-    case "assigned":
-      return { status: "ASSIGNED" };
-    case "in_progress":
-      return { status: { in: ["IN_PROGRESS", "ON_HOLD"] } };
+    case "open":
+      return { status: { in: ACTIVE_STATUSES } };
     case "resolved":
       return { status: "RESOLVED" };
-    case "rejected":
-      return { status: "REJECTED" };
     default:
       return {};
   }

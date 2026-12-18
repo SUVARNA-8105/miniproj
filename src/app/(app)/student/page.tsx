@@ -44,10 +44,6 @@ export default async function StudentPage({
     getBuildings(),
   ]);
 
-  const byStatus = stats.byStatus;
-  const pendingCount = (byStatus.REPORTED ?? 0) + (byStatus.UNDER_REVIEW ?? 0);
-  const inProgressCount = (byStatus.IN_PROGRESS ?? 0) + (byStatus.ON_HOLD ?? 0);
-
   return (
     <div className="space-y-8">
       <PageHeading
@@ -112,12 +108,8 @@ export default async function StudentPage({
             params={{ q: query.q, status: query.status, priority: query.priority, category: query.category, building: query.building }}
             views={[
               { value: "all", label: "All", count: stats.total },
-              { value: "pending", label: "Pending", count: pendingCount },
-              { value: "approved", label: "Approved", count: byStatus.APPROVED ?? 0 },
-              { value: "assigned", label: "Assigned", count: byStatus.ASSIGNED ?? 0 },
-              { value: "in_progress", label: "In progress", count: inProgressCount },
+              { value: "open", label: "Open", count: stats.open },
               { value: "resolved", label: "Resolved", count: stats.resolved },
-              { value: "rejected", label: "Rejected", count: byStatus.REJECTED ?? 0 },
             ]}
           />
           <IssueFilters

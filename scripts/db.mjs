@@ -1,11 +1,8 @@
-import { existsSync, readFileSync, rmSync } from "node:fs";
-import path from "node:path";
 import EmbeddedPostgres from "embedded-postgres";
 
 // Local-only PostgreSQL for development. Production uses a managed DATABASE_URL.
-const DATA_DIR = ".pgdata";
 const pg = new EmbeddedPostgres({
-  databaseDir: DATA_DIR,
+  databaseDir: ".pgdata",
   user: "postgres",
   password: "postgres",
   port: 55432,
@@ -17,28 +14,7 @@ const pg = new EmbeddedPostgres({
   },
 });
 
-if (existsSync(path.join(DATA_DIR, "PG_VERSION"))) {
-  // Reuse an existing cluster. Only clear postmaster.pid when its process is gone.
-  const pidFile = path.join(DATA_DIR, "postmaster.pid");
-  if (existsSync(pidFile)) {
-    const pid = Number(readFileSync(pidFile, "utf8").split(/\r?\n/)[0]);
-    let alive = false;
-    if (Number.isInteger(pid) && pid > 0) {
-      try {
-        process.kill(pid, 0);
-        alive = true;
-      } catch {
-        alive = false;
-      }
-    }
-    if (!alive) {
-      rmSync(pidFile, { force: true });
-      console.log("Removed stale postmaster.pid from a previous run.");
-    }
-  }
-} else {
-  await pg.initialise();
-}
+await pg.initialise();
 await pg.start();
 
 try {
