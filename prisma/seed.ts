@@ -55,6 +55,39 @@ const users = [
   { name: "Isha Rathee", username: "isha", email: "isha@campuspulse.demo", role: "STUDENT" as const, department: null },
 ];
 
+const lostItemSeeds = [
+  {
+    name: "Black wireless earphones",
+    ownerName: "Aarav Sharma",
+    category: "ELECTRONICS" as const,
+    description:
+      "Matte black wireless earbuds in a small black charging case, with a short blue charging cable. The case has a scuffed corner on the left edge.",
+    lastSeenLocation: "Central Library",
+    reporter: "student@campuspulse.demo",
+    daysAgo: 3,
+  },
+  {
+    name: "Student ID card",
+    ownerName: "Aarav Sharma",
+    category: "ID" as const,
+    description:
+      "Campus student ID card in a clear plastic sleeve with a blue lanyard. The name on the card starts with Aarav and the corners of the card are worn.",
+    lastSeenLocation: "Block A · Corridor",
+    reporter: "student@campuspulse.demo",
+    daysAgo: 5,
+  },
+  {
+    name: "Steel water bottle",
+    ownerName: "Sana Qureshi",
+    category: "OTHER" as const,
+    description:
+      "Brushed stainless steel 750 ml bottle with a black screw cap and a small dent near the base. A faded purple sticker is stuck on the side.",
+    lastSeenLocation: "Canteen",
+    reporter: "sana@campuspulse.demo",
+    daysAgo: 2,
+  },
+];
+
 type SeedUpdate = {
   from: "REPORTED" | "UNDER_REVIEW" | "APPROVED" | "ASSIGNED" | "IN_PROGRESS" | "ON_HOLD" | "RESOLVED" | "REJECTED" | null;
   to: SeedUpdate["from"];
@@ -436,6 +469,27 @@ async function main() {
       },
     });
     userIds.set(user.email, row.id);
+  }
+
+  for (const seed of lostItemSeeds) {
+    const userId = userIds.get(seed.reporter)!;
+    const existing = await prisma.lostItem.findFirst({
+      where: { name: seed.name, userId },
+      select: { id: true },
+    });
+    if (existing) continue;
+    await prisma.lostItem.create({
+      data: {
+        userId,
+        name: seed.name,
+        ownerName: seed.ownerName,
+        category: seed.category,
+        description: seed.description,
+        lastSeenLocation: seed.lastSeenLocation,
+        dateLost: ago(seed.daysAgo),
+        status: "LOST",
+      },
+    });
   }
 
   const existingIssues = await prisma.issue.count();

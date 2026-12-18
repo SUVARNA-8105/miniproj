@@ -272,6 +272,7 @@ model LostItem {
   userId             String
   user               User          @relation(fields: [userId], references: [id])
   name               String
+  ownerName          String?
   category           ItemCategory
   description        String
   color              String?
