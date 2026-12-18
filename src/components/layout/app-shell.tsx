@@ -14,7 +14,6 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
-  ShieldCheck,
   UserRound,
   Wrench,
   X,
@@ -28,7 +27,6 @@ import type { Role } from "@/lib/domain";
 
 const demoRoles = [
   { role: "STUDENT" as const, label: "Student", icon: GraduationCap },
-  { role: "ADMIN" as const, label: "Administrator", icon: ShieldCheck },
   { role: "MAINTENANCE" as const, label: "Maintenance", icon: Wrench },
 ];
 

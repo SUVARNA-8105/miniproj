@@ -101,7 +101,7 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-2">
-            {demoAccounts.map((user) => {
+            {demoAccounts.filter((user) => user.role !== "ADMIN").map((user) => {
               const Icon = roleIcons[user.role];
               return (
                 <form key={user.email} action={demoLoginAction}>

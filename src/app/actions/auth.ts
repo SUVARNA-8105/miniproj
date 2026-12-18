@@ -142,6 +142,7 @@ export async function demoLoginAction(formData: FormData) {
     ? demoAccounts.find((candidate) => candidate.email === email)
     : demoAccounts.find((candidate) => candidate.role === role);
   if (!account) redirect("/login?error=demo-unavailable");
+  if (account.role === "ADMIN") redirect("/login?error=demo-unavailable");
 
   const user = await prisma.user.findUnique({
     where: { email: account.email },
