@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { AlertCircle, Camera, CheckCircle2, ImagePlus, Loader2, X } from "lucide-react";
 
 import { createLostItemAction, type ActionState } from "@/app/actions/lost-found";
@@ -12,6 +12,15 @@ const fieldClass =
 const labelClass =
   "mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss";
 
+type FormValues = {
+  name: string;
+  category: string;
+  description: string;
+  lastSeenLocation: string;
+  ownerName: string;
+  dateLost: string;
+};
+
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return <p className="mt-1 text-[11px] font-medium text-alert">{message}</p>;
@@ -22,28 +31,61 @@ export function LostItemForm() {
     createLostItemAction,
     {},
   );
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const previewUrlRef = useRef(previewUrl);
-  previewUrlRef.current = previewUrl;
-  const fieldErrors = state.fieldErrors ?? {};
   const today = new Date().toLocaleDateString("en-CA");
+  const [values, setValues] = useState<FormValues>({
+    name: "",
+    category: "",
+    description: "",
+    lastSeenLocation: "",
+    ownerName: "",
+    dateLost: today,
+  });
+  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const photoRef = useRef(photo);
+  photoRef.current = photo;
+  const fieldErrors = state.fieldErrors ?? {};
+
+  function syncPhotoInput(next: { file: File; url: string } | null) {
+    if (!inputRef.current) return;
+    const transfer = new DataTransfer();
+    if (next) transfer.items.add(next.file);
+    inputRef.current.files = transfer.files;
+  }
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      const current = photoRef.current;
+      if (current) URL.revokeObjectURL(current.url);
     };
   }, []);
 
+  // React resets uncontrolled form fields when a form action runs. Controlled
+  // values above survive that reset; put the selected file back in the input
+  // once the action returns so a retry submits the photo shown in the preview.
+  useEffect(() => {
+    syncPhotoInput(photoRef.current);
+  }, [state]);
+
+  function updateValue(
+    name: keyof FormValues,
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) {
+    const next = event.target.value;
+    setValues((current) => ({ ...current, [name]: next }));
+  }
+
   function replacePhoto(file: File | undefined) {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(file ? URL.createObjectURL(file) : null);
+    if (photo) URL.revokeObjectURL(photo.url);
+    const next = file ? { file, url: URL.createObjectURL(file) } : null;
+    setPhoto(next);
+    syncPhotoInput(next);
   }
 
   function removePhoto() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(null);
-    if (inputRef.current) inputRef.current.value = "";
+    if (photo) URL.revokeObjectURL(photo.url);
+    setPhoto(null);
+    syncPhotoInput(null);
   }
 
   return (
@@ -77,6 +119,8 @@ export function LostItemForm() {
             minLength={2}
             maxLength={120}
             placeholder="e.g. Black backpack with a red keychain"
+            value={values.name}
+            onChange={(event) => updateValue("name", event)}
             className={fieldClass}
             aria-invalid={Boolean(fieldErrors.name)}
           />
@@ -91,7 +135,8 @@ export function LostItemForm() {
             id="category"
             name="category"
             required
-            defaultValue=""
+            value={values.category}
+            onChange={(event) => updateValue("category", event)}
             className={fieldClass}
             aria-invalid={Boolean(fieldErrors.category)}
           >
@@ -119,6 +164,8 @@ export function LostItemForm() {
             maxLength={1000}
             rows={4}
             placeholder="Describe the item, any identifying marks, and what else was with it."
+            value={values.description}
+            onChange={(event) => updateValue("description", event)}
             className="w-full rounded-[14px] border border-line bg-paper px-3 py-2.5 text-sm leading-relaxed text-forest outline-none transition-colors duration-150 placeholder:text-moss focus:border-forest focus:ring-2 focus:ring-pulse/30"
             aria-invalid={Boolean(fieldErrors.description)}
           />
@@ -148,6 +195,8 @@ export function LostItemForm() {
             minLength={2}
             maxLength={160}
             placeholder="e.g. Library, 2nd floor near the stairs"
+            value={values.lastSeenLocation}
+            onChange={(event) => updateValue("lastSeenLocation", event)}
             className={fieldClass}
             aria-invalid={Boolean(fieldErrors.lastSeenLocation)}
           />
@@ -167,6 +216,8 @@ export function LostItemForm() {
               maxLength={120}
               autoComplete="name"
               placeholder="e.g. Aarav Sharma"
+              value={values.ownerName}
+              onChange={(event) => updateValue("ownerName", event)}
               className={fieldClass}
               aria-invalid={Boolean(fieldErrors.ownerName)}
             />
@@ -181,7 +232,8 @@ export function LostItemForm() {
               name="dateLost"
               type="date"
               required
-              defaultValue={today}
+              value={values.dateLost}
+              onChange={(event) => updateValue("dateLost", event)}
               max={today}
               className={fieldClass}
               aria-invalid={Boolean(fieldErrors.dateLost)}
@@ -213,11 +265,11 @@ export function LostItemForm() {
           onChange={(event) => replacePhoto(event.target.files?.[0])}
         />
 
-        {previewUrl ? (
+        {photo ? (
           <div>
             <div className="cp-pop relative max-w-xs overflow-hidden rounded-[14px] border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={previewUrl} alt="" className="h-44 w-full object-cover" />
+              <img src={photo.url} alt="" className="h-44 w-full object-cover" />
               <button
                 type="button"
                 onClick={removePhoto}
